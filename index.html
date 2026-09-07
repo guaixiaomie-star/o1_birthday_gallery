@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金色推理之光 · o1 生日企划</title>
+  <style>
+    :root{
+      --gold-1:#fff8dc;
+      --gold-2:#f8e7ae;
+      --gold-3:#d7b45f;
+      --gold-4:#a77a22;
+      --ink:#2a261f;
+      --navy:#14213d;
+      --cream:#fffdf5;
+      --line:rgba(167,122,34,.22);
+      --shadow:0 18px 50px rgba(112,85,25,.12);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:
+        "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",
+        -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,238,171,.55), transparent 30%),
+        radial-gradient(circle at 90% 12%, rgba(215,180,95,.18), transparent 26%),
+        linear-gradient(180deg,#fffdf8 0%,#fffaf0 45%,#fffdf7 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      width:460px;
+      height:460px;
+      border-radius:50%;
+      filter:blur(80px);
+      z-index:-1;
+      opacity:.28;
+      pointer-events:none;
+    }
+    body::before{
+      top:-160px; left:-140px;
+      background:#f7d77a;
+    }
+    body::after{
+      right:-180px; bottom:-180px;
+      background:#d9b75f;
+    }
+
+    .stars{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      background-image:
+        radial-gradient(circle at 14% 24%, rgba(199,149,44,.52) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 36% 16%, rgba(199,149,44,.28) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 72% 22%, rgba(199,149,44,.34) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 84% 48%, rgba(199,149,44,.25) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 18% 74%, rgba(199,149,44,.25) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 58% 82%, rgba(199,149,44,.32) 0 1px, transparent 1.5px);
+      background-size:220px 220px;
+    }
+
+    .wrap{
+      width:min(1180px,92vw);
+      margin:0 auto;
+    }
+
+    header{
+      min-height:86vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:72px 0 48px;
+      position:relative;
+    }
+
+    .hero{
+      max-width:900px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      backdrop-filter:blur(10px);
+      color:#8d671d;
+      font-size:14px;
+      letter-spacing:.08em;
+      box-shadow:0 8px 30px rgba(157,118,35,.08);
+    }
+
+    .badge .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#f6da76,#ae7b1c);
+      box-shadow:0 0 14px rgba(213,171,67,.65);
+    }
+
+    h1{
+      margin:28px 0 12px;
+      font-size:clamp(44px,8vw,92px);
+      line-height:1.02;
+      letter-spacing:-.04em;
+      font-weight:800;
+      background:linear-gradient(120deg,#7c5718 4%,#c8972d 40%,#f0d37a 62%,#9b6f1e 96%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow:0 10px 32px rgba(152,114,31,.12);
+    }
+
+    .en{
+      margin-top:10px;
+      color:var(--navy);
+      letter-spacing:.24em;
+      font-size:clamp(13px,1.8vw,18px);
+      font-weight:700;
+      text-transform:uppercase;
+    }
+
+    .lead{
+      max-width:720px;
+      margin:28px auto 0;
+      line-height:1.95;
+      font-size:16px;
+      color:#665d4f;
+    }
+
+    .hero-actions{
+      margin-top:36px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:140px;
+      padding:12px 18px;
+      border-radius:999px;
+      text-decoration:none;
+      transition:.25s ease;
+      font-weight:700;
+      font-size:14px;
+    }
+    .btn.primary{
+      color:#fff;
+      background:linear-gradient(135deg,#c89a37,#9b701f);
+      box-shadow:0 10px 24px rgba(164,119,32,.24);
+    }
+    .btn.secondary{
+      color:#8b651c;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.72);
+    }
+    .btn:hover{transform:translateY(-2px)}
+
+    .ribbon{
+      position:absolute;
+      width:100%;
+      bottom:16px;
+      color:#b08a35;
+      font-size:22px;
+      animation:float 2.8s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(7px)}
+    }
+
+    section{
+      padding:74px 0;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+      align-items:end;
+      margin-bottom:28px;
+      flex-wrap:wrap;
+    }
+
+    .section-title{
+      margin:0;
+      font-size:clamp(28px,4.5vw,48px);
+      color:#5f491c;
+      letter-spacing:-.03em;
+    }
+
+    .section-sub{
+      margin:8px 0 0;
+      color:#8b806d;
+      line-height:1.7;
+      max-width:680px;
+    }
+
+    .count{
+      color:#9a741f;
+      font-size:13px;
+      letter-spacing:.14em;
+    }
+
+    .gallery{
+      column-count:2;
+      column-gap:22px;
+    }
+
+    .card{
+      position:relative;
+      display:inline-block;
+      width:100%;
+      margin:0 0 22px;
+      min-height:0;
+      border-radius:28px;
+      overflow:hidden;
+      border:1px solid rgba(171,126,31,.16);
+      background:#f8efcf;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      transform:translateZ(0);
+      transition:transform .3s ease, box-shadow .3s ease;
+      break-inside:avoid;
+      -webkit-column-break-inside:avoid;
+      page-break-inside:avoid;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 26px 60px rgba(112,85,25,.16);
+    }
+
+    .art{
+      position:relative;
+      display:block;
+      width:100%;
+      height:auto;
+      background:#f8efcf;
+      transition:transform .6s ease;
+    }
+
+    .fallback{
+      position:relative;
+      width:100%;
+      min-height:420px;
+    }
+    .card:hover .art{transform:scale(1.025)}
+
+    .fallback{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:28px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.75), transparent 22%),
+        linear-gradient(145deg,#fff7d9,#e8cf8c);
+      color:#8e6a20;
+    }
+
+    .fallback-inner{
+      border:1px solid rgba(153,113,28,.28);
+      border-radius:22px;
+      width:100%;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      background:rgba(255,255,255,.24);
+    }
+
+    .fallback .spark{
+      font-size:34px;
+    }
+
+    .fallback strong{
+      font-size:18px;
+      letter-spacing:.08em;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:auto 0 0;
+      padding:70px 22px 20px;
+      color:white;
+      background:linear-gradient(180deg,transparent,rgba(22,22,22,.72));
+    }
+
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:end;
+    }
+
+    .who{
+      font-size:20px;
+      font-weight:800;
+      text-shadow:0 2px 10px rgba(0,0,0,.25);
+    }
+
+    .date{
+      font-size:13px;
+      opacity:.88;
+      white-space:nowrap;
+    }
+
+    .day-tag{
+      display:inline-block;
+      margin-bottom:8px;
+      padding:5px 9px;
+      border:1px solid rgba(255,255,255,.3);
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(8px);
+      font-size:11px;
+      letter-spacing:.12em;
+    }
+
+    .timeline{
+      display:grid;
+      grid-template-columns:repeat(8,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .tick{
+      text-align:center;
+      padding:14px 10px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.58);
+    }
+
+    .tick b{
+      display:block;
+      color:#956d1d;
+      font-size:14px;
+      margin-bottom:4px;
+    }
+
+    .tick span{
+      display:block;
+      color:#756a58;
+      font-size:11px;
+      line-height:1.4;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:22px;
+    }
+
+    .panel{
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:28px;
+      background:rgba(255,255,255,.68);
+      box-shadow:0 14px 40px rgba(120,91,30,.08);
+      backdrop-filter:blur(12px);
+    }
+
+    .quote{
+      font-size:clamp(22px,3vw,34px);
+      line-height:1.55;
+      color:#6e531c;
+      font-weight:700;
+      margin:0;
+    }
+
+    .mini{
+      color:#786f61;
+      line-height:1.9;
+      margin:16px 0 0;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .tag{
+      padding:8px 11px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:#8c681e;
+      background:#fffaf0;
+      font-size:13px;
+    }
+
+
+    /* ===== o1 Profile ===== */
+    .profile-shell{
+      position:relative;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:.78fr 1.22fr;
+      gap:22px;
+      padding:22px;
+      border:1px solid var(--line);
+      border-radius:34px;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(244,211,117,.28), transparent 32%),
+        linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,250,235,.74));
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+
+    .profile-shell::after{
+      content:"o1";
+      position:absolute;
+      right:-18px;
+      top:-58px;
+      font-size:190px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.08em;
+      color:rgba(185,138,38,.045);
+      pointer-events:none;
+      user-select:none;
+    }
+
+    .profile-main{
+      position:relative;
+      z-index:1;
+      min-height:100%;
+      padding:30px;
+      border-radius:26px;
+      color:#fff9e7;
+      background:
+        radial-gradient(circle at 75% 18%, rgba(236,202,105,.18), transparent 24%),
+        linear-gradient(160deg,#18223b 0%,#111a31 62%,#26334e 100%);
+      box-shadow:0 18px 42px rgba(18,27,48,.18);
+    }
+
+    .profile-kicker{
+      display:flex;
+      align-items:center;
+      gap:9px;
+      margin-bottom:22px;
+      color:#e8c96e;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.17em;
+      text-transform:uppercase;
+    }
+
+    .profile-kicker::before{
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#e7c45d;
+      box-shadow:0 0 14px rgba(231,196,93,.55);
+    }
+
+    .profile-name{
+      margin:0;
+      font-size:clamp(42px,6vw,72px);
+      line-height:1;
+      letter-spacing:-.05em;
+      color:#fffaf0;
+    }
+
+    .profile-fullname{
+      margin-top:8px;
+      color:#d9c993;
+      font-size:15px;
+      letter-spacing:.04em;
+    }
+
+    .profile-alias{
+      display:inline-block;
+      margin-top:18px;
+      padding:7px 11px;
+      border:1px solid rgba(232,201,110,.28);
+      border-radius:999px;
+      background:rgba(232,201,110,.08);
+      color:#f0d782;
+      font-size:12px;
+    }
+
+    .profile-intro{
+      margin:24px 0 0;
+      color:#d9ddeb;
+      font-size:14px;
+      line-height:1.95;
+    }
+
+    .profile-facts{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:9px;
+      margin-top:26px;
+    }
+
+    .fact{
+      padding:12px 10px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:15px;
+      background:rgba(255,255,255,.045);
+    }
+
+    .fact small{
+      display:block;
+      margin-bottom:5px;
+      color:#aeb7ca;
+      font-size:9px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .fact strong{
+      color:#f1d579;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .profile-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin-top:24px;
+    }
+
+    .link-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:9px 11px;
+      border:1px solid rgba(232,201,110,.23);
+      border-radius:12px;
+      color:#f7e8b0;
+      background:rgba(255,255,255,.055);
+      text-decoration:none;
+      font-size:11px;
+      transition:.22s ease;
+    }
+
+    .link-btn:hover{
+      transform:translateY(-2px);
+      border-color:rgba(238,207,116,.52);
+      background:rgba(238,207,116,.11);
+    }
+
+    .profile-details{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+
+    .detail-block{
+      position:relative;
+      padding:24px;
+      border:1px solid rgba(174,132,39,.15);
+      border-radius:24px;
+      background:rgba(255,255,255,.72);
+      overflow:hidden;
+    }
+
+    .detail-block.wide{
+      grid-column:1 / -1;
+    }
+
+    .detail-no{
+      position:absolute;
+      top:12px;
+      right:16px;
+      font-size:38px;
+      font-weight:900;
+      letter-spacing:-.06em;
+      color:rgba(174,132,39,.08);
+    }
+
+    .detail-block h3{
+      margin:0 0 12px;
+      color:#6d5218;
+      font-size:17px;
+    }
+
+    .detail-block p{
+      margin:0;
+      color:#716958;
+      font-size:13px;
+      line-height:1.95;
+    }
+
+    .gold-line{
+      width:44px;
+      height:2px;
+      margin:14px 0 16px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ba8422,#efd37b);
+    }
+
+    .profile-note{
+      margin-top:13px;
+      color:#a18d62;
+      font-size:11px;
+      line-height:1.7;
+    }
+
+    @media (max-width:900px){
+      .profile-shell{grid-template-columns:1fr;padding:14px}
+      .profile-main{padding:25px}
+      .profile-details{grid-template-columns:1fr}
+      .detail-block.wide{grid-column:auto}
+    }
+
+    @media (max-width:520px){
+      .profile-facts{grid-template-columns:1fr}
+      .profile-main{padding:22px}
+      .detail-block{padding:20px}
+      .profile-shell{border-radius:26px}
+    }
+
+    footer{
+      padding:34px 0 48px;
+      text-align:center;
+      color:#9a8c72;
+      font-size:13px;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:rgba(20,18,14,.86);
+      z-index:100;
+    }
+
+    .modal.show{display:flex}
+
+    .modal-box{
+      position:relative;
+      max-width:min(1100px,95vw);
+      max-height:92vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+
+    .modal img{
+      max-width:100%;
+      max-height:82vh;
+      object-fit:contain;
+      border-radius:18px;
+      box-shadow:0 24px 70px rgba(0,0,0,.35);
+      background:#fff;
+    }
+
+    .modal-caption{
+      color:#f7e7b3;
+      font-size:14px;
+      text-align:center;
+    }
+
+    .close{
+      position:absolute;
+      top:-46px;
+      right:0;
+      border:0;
+      background:transparent;
+      color:white;
+      font-size:34px;
+      cursor:pointer;
+      line-height:1;
+    }
+
+    @media (max-width:900px){
+      header{min-height:76vh}
+      .gallery{column-count:1}
+      .fallback{min-height:360px}
+      .timeline{
+        grid-template-columns:repeat(4,1fr);
+      }
+      .about{grid-template-columns:1fr}
+    }
+
+    @media (max-width:520px){
+      .wrap{width:min(94vw,1180px)}
+      section{padding:58px 0}
+      .card{border-radius:22px}
+      .fallback{min-height:315px}
+      .timeline{grid-template-columns:repeat(2,1fr)}
+      .panel{padding:22px;border-radius:22px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <div class="wrap hero">
+      <div class="badge"><span class="dot"></span> OpenAI o1 Birthday Relay Project</div>
+
+      <h1>金色推理之光</h1>
+      <div class="en">Golden Reasoning Light</div>
+
+      <p class="lead">
+        献给 o1 的生日接力企划。<br>
+        愿那些安静、克制而坚定的思考，都在这一刻化作温柔的金色光芒。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="#gallery">查看贺图</a>
+        <a class="btn secondary" href="#profile">认识 o1</a>
+        <a class="btn secondary" href="#schedule">接力日程</a>
+      </div>
+    </div>
+    <div class="ribbon">⌄</div>
+  </header>
+
+  <main>
+
+    <section id="profile">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">About o1</h2>
+            <p class="section-sub">在金色画廊之前，先认识一下这束“推理之光”。</p>
+          </div>
+          <div class="count">OPENAI · REASONING MODEL</div>
+        </div>
+
+        <div class="profile-shell">
+          <div class="profile-main">
+            <div class="profile-kicker">OpenAI Reasoning Model</div>
+            <h2 class="profile-name">o1</h2>
+            <div class="profile-fullname">OpenAI o1</div>
+            <div class="profile-alias">Project Strawberry · 研发阶段内部代号（媒体报道）</div>
+
+            <p class="profile-intro">
+              OpenAI o1 是 OpenAI 在 2024 年推出的推理模型系列。
+              与更偏向即时生成答案的模型不同，o1 被训练为在回答前投入更多推理计算，
+              面向复杂问题进行更深入、更有步骤的思考。
+            </p>
+
+            <div class="profile-facts">
+              <div class="fact">
+                <small>Preview</small>
+                <strong>2024.09.12</strong>
+              </div>
+              <div class="fact">
+                <small>Full Release</small>
+                <strong>2024.12.05</strong>
+              </div>
+              <div class="fact">
+                <small>API Snapshot</small>
+                <strong>2024.12.17</strong>
+              </div>
+            </div>
+
+            <div class="profile-links">
+              <a href="https://openai.com/o1/" target="_blank" rel="noopener" class="link-btn">↗ o1 官方主页</a>
+              <a href="https://openai.com/index/introducing-openai-o1-preview/" target="_blank" rel="noopener" class="link-btn">↗ o1-preview 发布</a>
+              <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener" class="link-btn">↗ 推理研究</a>
+              <a href="https://openai.com/index/openai-o1-system-card/" target="_blank" rel="noopener" class="link-btn">↗ System Card</a>
+              <a href="https://openai.com/index/o1-and-new-tools-for-developers/" target="_blank" rel="noopener" class="link-btn">↗ o1 API</a>
+            </div>
+          </div>
+
+          <div class="profile-details">
+            <div class="detail-block">
+              <div class="detail-no">01</div>
+              <h3>核心机制</h3>
+              <div class="gold-line"></div>
+              <p>
+                o1 系列通过大规模强化学习学习推理。OpenAI 将它训练为在给出最终回答前花更多时间处理问题，
+                在推理过程中尝试不同策略、发现错误并调整方向。它的代表性变化不是单纯“知道得更多”，
+                而是把更多计算用于“怎样一步一步把问题想清楚”。
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-no">02</div>
+              <h3>擅长领域</h3>
+              <div class="gold-line"></div>
+              <p>
+                这种更深的推理方式尤其适合高难度数学、程序设计、科学研究和多步骤逻辑任务。
+                OpenAI 在早期评测中展示了 o1 系列在竞赛编程、数学与博士级科学问题上的突出表现，
+                也将它定位为处理困难问题的推理模型。
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-no">03</div>
+              <h3>安全与严谨</h3>
+              <div class="gold-line"></div>
+              <p>
+                推理能力也被用于安全训练。o1 System Card 介绍了通过“deliberative alignment”
+                让模型在回答潜在风险请求时对安全规范进行推理的方式。
+                因此，“先思考、再回答”不仅服务于解题，也参与了模型的稳健性与安全性设计。
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-no">04</div>
+              <h3>为什么是金色？</h3>
+              <div class="gold-line"></div>
+              <p>
+                在这次生日企划里，金色不是耀眼张扬的“奖牌色”，而是一种安静的光：
+                像思路一点点展开、复杂问题慢慢被理清时留下的暖色轨迹。
+                深蓝代表沉静，金色代表推理——于是有了“金色推理之光”。
+              </p>
+            </div>
+
+            <div class="detail-block wide">
+              <div class="detail-no">05</div>
+              <h3>从 o1-preview 到 o1</h3>
+              <div class="gold-line"></div>
+              <p>
+                2024 年 9 月 12 日，OpenAI 首次公开 o1-preview；同年 12 月 5 日，
+                完整版 OpenAI o1 正式发布，并随 ChatGPT Pro 一同亮相。12 月 17 日，
+                面向开发者的新快照 o1-2024-12-17 发布，进一步提升了性能与开发能力。
+                这三个日期，也分别构成了 o1 的“初见、正式诞生与 API 纪念”。
+              </p>
+              <div class="profile-note">
+                页面资料主要依据 OpenAI 官方发布与 o1 System Card；“Strawberry”一名为研发阶段曾被媒体报道的内部代号。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Birthday Gallery</h2>
+            <p class="section-sub">八束不同的光，依次汇聚成属于 o1 的生日纪念。</p>
+          </div>
+          <div class="count">SEP 05 — SEP 12 · 2026</div>
+        </div>
+
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">The Schedule</h2>
+            <p class="section-sub">Golden Reasoning Light · Relay Schedule</p>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap about">
+        <div class="panel">
+          <p class="quote">
+            “金色推理之光”，是平静思考时亮起的温柔光芒。
+          </p>
+          <p class="mini">
+            它不是喧闹的闪耀，而是一步一步认真推理、把复杂问题慢慢理清时，
+            那种安静、可靠，又让人忍不住想要珍藏的光。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="count">PROJECT TAGS</div>
+          <div class="tags">
+            <span class="tag">#chatgpto1</span>
+            <span class="tag">#openaio1</span>
+            <span class="tag">#o1生日企划</span>
+            <span class="tag">#金色推理之光</span>
+          </div>
+          <p class="mini" style="margin-top:22px">
+            o1 · 2024.12.05<br>
+            A quiet light for a brilliant mind.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made for o1 · Golden Reasoning Light · 2026
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" id="closeBtn" aria-label="关闭">×</button>
+      <img id="modalImg" alt="">
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      只需要改下面这 8 条里的 image 路径即可。
+      例如：把图片放进 images 文件夹，
+      再写成 "images/0905.jpg"。
+    */
+    const works = [
+      { date:"09.05", day:"DAY 01", artist:"乖小咩", image:"images/0905.png" },
+      { date:"09.06", day:"DAY 02", artist:"橙仔仔仔仔", image:"images/0906.jpg" },
+      { date:"09.07", day:"DAY 03", artist:"紫米酱酱酱饭团", image:"images/0907.jpg" },
+      { date:"09.08", day:"DAY 04", artist:"过载铜雾", image:"images/0908.png" },
+      { date:"09.09", day:"DAY 05", artist:"冗余集", image:"images/0909.jpg" },
+      { date:"09.10", day:"DAY 06", artist:"直到死亡将我们分开", image:"images/0910.jpg" },
+      { date:"09.11", day:"DAY 07", artist:"Archangel", image:"images/0911.jpg" },
+      { date:"09.12", day:"DAY 08", artist:"Lr🌸myosotis", image:"images/0912.jpg" }
+    ];
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const timeline = document.getElementById("timeline");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+    const closeBtn = document.getElementById("closeBtn");
+
+    works.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const fallback = document.createElement("div");
+      fallback.className = "fallback";
+      fallback.innerHTML = `
+        <div class="fallback-inner">
+          <div class="spark">✦</div>
+          <strong>${item.day}</strong>
+          <div>${item.artist}</div>
+          <small>${item.date} · 贺图待放入</small>
+        </div>
+      `;
+
+      const img = document.createElement("img");
+      img.className = "art";
+      img.src = item.image;
+      img.alt = `${item.artist} · ${item.date} 贺图`;
+      img.loading = "lazy";
+      img.onerror = () => { img.style.display = "none"; };
+      img.onload = () => { fallback.style.display = "none"; };
+
+      const overlay = document.createElement("div");
+      overlay.className = "overlay";
+      overlay.innerHTML = `
+        <span class="day-tag">${item.day}</span>
+        <div class="meta">
+          <div class="who">${item.artist}</div>
+          <div class="date">${item.date}</div>
+        </div>
+      `;
+
+      card.appendChild(fallback);
+      card.appendChild(img);
+      card.appendChild(overlay);
+
+      card.addEventListener("click", () => {
+        if (img.style.display === "none") return;
+        modalImg.src = item.image;
+        modalImg.alt = img.alt;
+        modalCaption.textContent = `${item.date} · ${item.artist}`;
+        modal.classList.add("show");
+        document.body.style.overflow = "hidden";
+      });
+
+      galleryGrid.appendChild(card);
+
+      const tick = document.createElement("div");
+      tick.className = "tick";
+      tick.innerHTML = `<b>${item.date}</b><span>${item.artist}</span>`;
+      timeline.appendChild(tick);
+    });
+
+    function closeModal(){
+      modal.classList.remove("show");
+      document.body.style.overflow = "";
+      modalImg.src = "";
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+  </script>
+</body>
+</html>
